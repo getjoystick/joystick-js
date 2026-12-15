@@ -51,6 +51,11 @@
     "axios": "^1.22.0",
     "crypto-js": "^4.2.0"
   },
+  "overrides": {
+    "strong-mock": {
+      "lodash": "^4.18.1"
+    }
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/getjoystick/joystick-js.git"

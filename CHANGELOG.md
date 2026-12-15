@@ -5,11 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.4] - 2023-09-22
+## [0.1.4] - 2026-12-15
 
 ### Added
 
 - Exports of the `ApiResponse` interface which is returned by `getContent` when the `fullResponse` is set to `true`
+
+### Changed
+
+- An `apiKey` with a leading or trailing line break (e.g. a trailing newline read from a file or
+  environment variable) is now trimmed by axios and sent, instead of failing with `ERR_INVALID_CHAR`
+
+### Security
+
+- Raise the `axios` range to `^1.22.0` (from `^1.3.4`) and `crypto-js` to `^4.2.0` (from `^4.1.1`)
+  to resolve published advisories ([PR](https://github.com/getjoystick/joystick-js/pull/16)).
+  This also brings patched transitive `form-data` (4.0.7) and `follow-redirects` (1.16.3)
+- Update vulnerable transitive development dependencies
 
 ## [0.1.3] - 2023-05-08
 

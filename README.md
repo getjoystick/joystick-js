@@ -14,7 +14,7 @@ Experience the benefits of simplified configuration management with Joystick. Tr
 
 ## Installation
 
-Requires NodeJS 16 and later. Install via [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm#using-a-node-installer-to-install-nodejs-and-npm):
+Requires Node.js 22 or later (the [maintained LTS lines](https://nodejs.org/en/about/previous-releases)). Install via [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm#using-a-node-installer-to-install-nodejs-and-npm):
 
 ```bash
 npm install @getjoystick/joystick-js

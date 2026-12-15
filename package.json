@@ -17,6 +17,9 @@
   },
   "author": "getjoystick",
   "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
   "devDependencies": {
     "@types/crypto-js": "^4.1.1",
     "@types/jest": "^29.4.0",

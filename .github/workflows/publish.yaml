@@ -8,7 +8,7 @@ jobs:
   test:
     strategy:
       matrix:
-        version: [16, 18, 19]
+        version: [22, 24, 26]
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
@@ -35,7 +35,7 @@ jobs:
 
       - uses: actions/setup-node@v3
         with:
-          node-version: "16.x"
+          node-version: "24"
           registry-url: "https://registry.npmjs.org"
 
       - name: Git configuration

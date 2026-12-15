@@ -5,6 +5,19 @@
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
     "dist"
   ],
@@ -13,7 +26,8 @@
     "pretest": "npm run build",
     "lint": "eslint src tests examples && prettier --check .",
     "lint-fix": "eslint --fix src tests examples && prettier --write .",
-    "test": " npx tsc -p ./tsconfig.types-test.json && jest"
+    "test": "npx tsc -p ./tsconfig.types-test.json && jest && npm run test:dist",
+    "test:dist": "node scripts/check-dist.mjs"
   },
   "author": "getjoystick",
   "license": "MIT",

@@ -36,8 +36,17 @@ const expectedExports = [
   "JoystickError",
   "MultipleContentsApiError",
 ];
-assert.deepEqual(Object.keys(esm).sort(), expectedExports, "ESM exports");
-assert.deepEqual(Object.keys(cjs).sort(), expectedExports, "CJS exports");
+const sorted = (names) => [...names].sort((a, b) => a.localeCompare(b));
+assert.deepEqual(
+  sorted(Object.keys(esm)),
+  sorted(expectedExports),
+  "ESM exports"
+);
+assert.deepEqual(
+  sorted(Object.keys(cjs)),
+  sorted(expectedExports),
+  "CJS exports"
+);
 
 // 2. Behaviour: each build sends a request through axios and hashes the cache
 // key with crypto-js. The SDK's API host is redirected to a local server.

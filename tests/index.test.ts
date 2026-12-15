@@ -308,15 +308,15 @@ describe("Validation of Client configuration", () => {
 
     expect(sut.getSemVer()).toBe("1.3.4");
 
-    expect(() => sut.setSemVer("2")).toThrowError(
+    expect(() => sut.setSemVer("2")).toThrow(
       new InvalidArgumentError("Invalid semVer: <2>")
     );
 
-    expect(() => sut.setSemVer("a.b.c")).toThrowError(
+    expect(() => sut.setSemVer("a.b.c")).toThrow(
       new InvalidArgumentError("Invalid semVer: <a.b.c>")
     );
 
-    expect(() => sut.setSemVer("1 .2.4")).toThrowError(
+    expect(() => sut.setSemVer("1 .2.4")).toThrow(
       new InvalidArgumentError("Invalid semVer: <1 .2.4>")
     );
 
@@ -347,7 +347,7 @@ describe("Validation of Client configuration", () => {
 
     expect(sut.getCacheExpirationSeconds()).toBe(10);
 
-    expect(() => sut.setCacheExpirationSeconds(-20)).toThrowError(
+    expect(() => sut.setCacheExpirationSeconds(-20)).toThrow(
       "Invalid cacheExpirationSeconds"
     );
 

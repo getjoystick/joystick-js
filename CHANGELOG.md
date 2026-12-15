@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - Unreleased
+
+### Added
+
+- Releases published from GitHub Actions include npm provenance attestations
+
+### Changed
+
+- **Breaking:** require Node.js 22 or later (`engines.node` is `>=22`). Node.js 16, 18 and 20 have reached
+  end-of-life and are no longer tested
+- **Breaking:** add an `exports` map. `import` now loads the ES module build (`dist/index.mjs`) and `require`
+  loads the CommonJS build (`dist/index.js`), each with its own type declarations. Deep imports such as
+  `@getjoystick/joystick-js/dist/index.js` are no longer allowed; import from `@getjoystick/joystick-js`
+
+### Fixed
+
+- `dist/index.mjs` failed to load in Node.js with `ERR_MODULE_NOT_FOUND` for `crypto-js/sha256`
+
+### Security
+
+- Upgrade development tooling (tsup 9, Jest 30, ESLint 10, typescript-eslint 8) and remove the unused `typedoc`,
+  resolving the remaining advisories in `esbuild`, `tsup`, `glob` and `minimatch`. These packages are
+  development-only and are not installed with the SDK
+
 ## [0.1.4] - 2026-12-15
 
 ### Added

@@ -1,4 +1,6 @@
-import sha256 from "crypto-js/sha256";
+// The ".js" extension is required: crypto-js has no "exports" map, so Node's
+// ESM resolver (used when loading dist/index.mjs) only finds the exact file.
+import sha256 from "crypto-js/sha256.js";
 
 /**
  * The sha256ToHex function takes a string or array of unknowns and returns the SHA-256 hash of that data as a hexadecimal string.

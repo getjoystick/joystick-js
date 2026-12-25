@@ -11,7 +11,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@getjoystick/joystick-js": "^0.1.0",
+    "@getjoystick/joystick-js": "^0.2.0",
     "dotenv": "^16.0.3"
   }
 }

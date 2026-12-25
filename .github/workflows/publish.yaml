@@ -62,10 +62,6 @@ jobs:
         run: npm run build
 
       - name: Publish
-        # npm uses trusted publishing (OIDC) when a trusted publisher is
-        # configured for this package on npmjs.com, and falls back to
-        # NODE_AUTH_TOKEN otherwise. Remove NODE_AUTH_TOKEN once trusted
-        # publishing is confirmed to work.
+        # Uses npm trusted publishing (OIDC): the trusted publisher must be
+        # configured for this package on npmjs.com. There is no token fallback.
         run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
